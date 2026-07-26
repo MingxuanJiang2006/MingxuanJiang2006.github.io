@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mingxuan Jiang — Jas</title>
+<meta name="description" content="Mingxuan (Jas) Jiang — Statistics & Economics, University of Toronto. Causal inference research, data analysis, and notes on life.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F6F1E9;
+    --bg-alt:#EEE3D4;
+    --card:#FBF8F2;
+    --ink:#221C18;
+    --ink-soft:#4A413A;
+    --accent:#8B4A2B;
+    --accent-soft:#C98A63;
+    --accent-2:#33454B;
+    --muted:#8A7A6B;
+    --line:#DED1BE;
+    --serif:'Fraunces', serif;
+    --sans:'Inter', sans-serif;
+    --mono:'IBM Plex Mono', monospace;
+    --maxw:1040px;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:var(--sans);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%; display:block;}
+  a{color:inherit;}
+
+  ::selection{background:var(--accent-soft); color:#fff;}
+
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:0 28px;}
+
+  /* ---------- NAV ---------- */
+  header.site-nav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(246,241,233,0.88);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{
+    max-width:var(--maxw); margin:0 auto; padding:16px 28px;
+    display:flex; align-items:center; justify-content:space-between;
+  }
+  .nav-mark{
+    font-family:var(--serif); font-weight:600; font-size:1.05rem;
+    letter-spacing:0.01em;
+  }
+  .nav-links{
+    display:flex; gap:28px; list-style:none; margin:0; padding:0;
+    font-family:var(--mono); font-size:0.78rem; letter-spacing:0.04em;
+    text-transform:uppercase;
+  }
+  .nav-links a{
+    text-decoration:none; color:var(--ink-soft);
+    padding-bottom:3px; border-bottom:1px solid transparent;
+    transition:border-color .2s, color .2s;
+  }
+  .nav-links a:hover{color:var(--accent); border-color:var(--accent);}
+  .nav-toggle{display:none; background:none; border:none; cursor:pointer; padding:4px;}
+  .nav-toggle span{display:block; width:22px; height:2px; background:var(--ink); margin:5px 0;}
+
+  @media(max-width:760px){
+    .nav-links{
+      position:fixed; inset:60px 0 auto 0; background:var(--bg);
+      flex-direction:column; gap:0; border-bottom:1px solid var(--line);
+      max-height:0; overflow:hidden; transition:max-height .3s ease;
+    }
+    .nav-links.open{max-height:400px;}
+    .nav-links a{display:block; padding:14px 28px; border-bottom:1px solid var(--line);}
+    .nav-toggle{display:block;}
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    padding:76px 0 64px;
+    position:relative; overflow:hidden;
+  }
+  .hero-inner{
+    display:grid; grid-template-columns:1.15fr 0.85fr; gap:56px; align-items:center;
+  }
+  .eyebrow{
+    font-family:var(--mono); font-size:0.78rem; letter-spacing:0.08em;
+    text-transform:uppercase; color:var(--accent); margin:0 0 14px;
+  }
+  .hero h1{
+    font-family:var(--serif); font-weight:500; font-size:clamp(2.4rem,5vw,3.6rem);
+    line-height:1.05; margin:0 0 18px; color:var(--ink);
+  }
+  .hero h1 em{font-style:italic; color:var(--accent); font-weight:500;}
+  .hero p.lede{
+    font-size:1.08rem; color:var(--ink-soft); max-width:46ch; margin:0 0 28px;
+  }
+  .cta-row{display:flex; gap:14px; flex-wrap:wrap;}
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:var(--mono); font-size:0.8rem; letter-spacing:0.03em;
+    text-transform:uppercase; text-decoration:none;
+    padding:12px 20px; border-radius:2px;
+    transition:all .2s ease;
+  }
+  .btn-primary{background:var(--ink); color:var(--bg);}
+  .btn-primary:hover{background:var(--accent);}
+  .btn-ghost{border:1px solid var(--ink); color:var(--ink);}
+  .btn-ghost:hover{border-color:var(--accent); color:var(--accent);}
+
+  .hero-photo-wrap{position:relative;}
+  .hero-photo{
+    position:relative; z-index:2;
+    border-radius:3px; overflow:hidden;
+    box-shadow:0 24px 48px -20px rgba(34,28,24,0.35);
+    aspect-ratio:3/4;
+  }
+  .hero-photo img{width:100%; height:100%; object-fit:cover;}
+  .hero-chart{
+    position:absolute; z-index:1; top:-10%; left:-18%;
+    width:80%; opacity:0.5;
+  }
+
+  /* signature event-study motif, subtle, faded into corner */
+  .corner-motif{
+    position:absolute; right:-60px; bottom:-40px; width:340px; opacity:0.5;
+    pointer-events:none;
+  }
+
+  @media(max-width:820px){
+    .hero-inner{grid-template-columns:1fr; gap:40px;}
+    .hero-photo-wrap{order:-1; max-width:280px;}
+  }
+
+  /* ---------- SECTION SCAFFOLD ---------- */
+  section{padding:72px 0;}
+  section.alt{background:var(--bg-alt);}
+  .sec-head{
+    display:flex; align-items:baseline; justify-content:space-between;
+    margin-bottom:36px; gap:20px; flex-wrap:wrap;
+    border-bottom:1px solid var(--line); padding-bottom:16px;
+  }
+  .sec-head h2{
+    font-family:var(--serif); font-weight:500; font-size:1.9rem; margin:0;
+  }
+  .sec-head .tag{
+    font-family:var(--mono); font-size:0.75rem; color:var(--muted);
+    text-transform:uppercase; letter-spacing:0.06em;
+  }
+
+  /* ---------- ABOUT ---------- */
+  .about-grid{display:grid; grid-template-columns:2fr 1fr; gap:48px;}
+  .about-grid p{color:var(--ink-soft); margin:0 0 16px;}
+  .interest-tags{display:flex; flex-wrap:wrap; gap:8px; margin-top:8px;}
+  .tag-pill{
+    font-family:var(--mono); font-size:0.74rem; padding:6px 12px;
+    border:1px solid var(--line); border-radius:20px; color:var(--ink-soft);
+    background:var(--card);
+  }
+  .about-meta{font-family:var(--mono); font-size:0.85rem; color:var(--ink-soft);}
+  .about-meta div{padding:8px 0; border-bottom:1px solid var(--line);}
+  .about-meta span{color:var(--muted); display:inline-block; width:110px;}
+
+  @media(max-width:760px){ .about-grid{grid-template-columns:1fr;} }
+
+  /* ---------- TIMELINE / EXPERIENCE CARDS ---------- */
+  .entry{
+    display:grid; grid-template-columns:150px 1fr; gap:28px;
+    padding:28px 0; border-bottom:1px solid var(--line);
+  }
+  .entry:last-child{border-bottom:none;}
+  .entry-date{
+    font-family:var(--mono); font-size:0.78rem; color:var(--muted);
+    padding-top:4px;
+  }
+  .entry-title{font-family:var(--serif); font-size:1.25rem; font-weight:500; margin:0 0 4px;}
+  .entry-sub{color:var(--accent); font-size:0.92rem; margin:0 0 12px; font-weight:500;}
+  .entry-org{color:var(--muted); font-size:0.88rem; margin:0 0 12px; font-style:italic;}
+  .entry ul{margin:0; padding-left:18px; color:var(--ink-soft);}
+  .entry li{margin-bottom:7px;}
+  .entry .tools{
+    margin-top:12px; font-family:var(--mono); font-size:0.76rem; color:var(--muted);
+  }
+  .entry .tools b{color:var(--ink-soft); font-weight:500; font-family:var(--sans);}
+  .entry a.inline-link{color:var(--accent); text-decoration:underline; text-underline-offset:2px;}
+
+  @media(max-width:640px){
+    .entry{grid-template-columns:1fr; gap:8px;}
+  }
+
+  /* ---------- SKILLS ---------- */
+  .skills-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:28px 40px;}
+  .skill-group h3{
+    font-family:var(--mono); font-size:0.78rem; text-transform:uppercase;
+    letter-spacing:0.05em; color:var(--accent-2); margin:0 0 10px;
+  }
+  .skill-group p{margin:0; color:var(--ink-soft); font-size:0.95rem;}
+  @media(max-width:640px){ .skills-grid{grid-template-columns:1fr;} }
+
+  /* ---------- RESUME ---------- */
+  .resume-panel{
+    background:var(--card); border:1px solid var(--line); border-radius:4px;
+    padding:40px;
+  }
+  .resume-download{
+    display:flex; align-items:center; justify-content:space-between;
+    flex-wrap:wrap; gap:16px; margin-bottom:32px;
+    padding-bottom:24px; border-bottom:1px dashed var(--line);
+  }
+  .resume-download p{margin:0; color:var(--ink-soft); font-size:0.92rem;}
+  .resume-block{margin-bottom:30px;}
+  .resume-block:last-child{margin-bottom:0;}
+  .resume-block h3{
+    font-family:var(--mono); font-size:0.78rem; text-transform:uppercase;
+    letter-spacing:0.06em; color:var(--accent-2); margin:0 0 14px;
+    padding-bottom:8px; border-bottom:1px solid var(--line);
+  }
+  .r-row{display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:2px;}
+  .r-row strong{font-size:0.98rem;}
+  .r-row .r-date{font-family:var(--mono); font-size:0.78rem; color:var(--muted); white-space:nowrap;}
+  .r-sub{color:var(--muted); font-size:0.86rem; font-style:italic; margin:2px 0 8px;}
+  .resume-block ul{margin:0 0 16px; padding-left:18px; color:var(--ink-soft); font-size:0.92rem;}
+  .resume-block ul li{margin-bottom:5px;}
+  .resume-block .tools-line{font-size:0.85rem; color:var(--muted); margin-bottom:16px;}
+  .resume-block .tools-line b{color:var(--ink-soft); font-family:var(--sans); font-weight:600;}
+
+  /* ---------- LIFE ---------- */
+  .life-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:24px;}
+  .life-card{
+    background:var(--card); border:1px solid var(--line); border-radius:4px;
+    padding:26px; min-height:220px; display:flex; flex-direction:column;
+  }
+  .life-card .icon{font-size:1.6rem; margin-bottom:14px;}
+  .life-card h3{font-family:var(--serif); font-size:1.15rem; margin:0 0 8px; font-weight:500;}
+  .life-card p{color:var(--muted); font-size:0.88rem; margin:0; flex-grow:1;}
+  .life-card .status{
+    margin-top:16px; font-family:var(--mono); font-size:0.7rem;
+    text-transform:uppercase; letter-spacing:0.05em; color:var(--accent-soft);
+  }
+  @media(max-width:760px){ .life-grid{grid-template-columns:1fr;} }
+
+  /* ---------- ESSAYS ---------- */
+  .essay-empty{
+    border:1px dashed var(--line); border-radius:4px; padding:48px 32px;
+    text-align:center; color:var(--muted);
+  }
+  .essay-empty p{margin:0 0 6px;}
+  .essay-empty .cn{font-size:1.05rem; color:var(--ink-soft);}
+
+  /* ---------- CONTACT / FOOTER ---------- */
+  footer{padding:60px 0 40px; border-top:1px solid var(--line);}
+  .footer-inner{
+    display:flex; justify-content:space-between; align-items:flex-end;
+    flex-wrap:wrap; gap:24px;
+  }
+  footer h2{font-family:var(--serif); font-size:1.7rem; font-weight:500; margin:0 0 10px;}
+  footer a.mail{color:var(--accent); text-decoration:none; font-family:var(--mono); font-size:0.95rem;}
+  footer a.mail:hover{text-decoration:underline;}
+  .footer-meta{font-family:var(--mono); font-size:0.74rem; color:var(--muted); text-align:right;}
+
+  /* fade-in on scroll */
+  .fade{opacity:0; transform:translateY(14px); transition:opacity .6s ease, transform .6s ease;}
+  .fade.in{opacity:1; transform:translateY(0);}
+  @media (prefers-reduced-motion: reduce){
+    .fade{opacity:1; transform:none; transition:none;}
+    html{scroll-behavior:auto;}
+  }
+</style>
+</head>
+<body>
+
+<header class="site-nav">
+  <div class="nav-inner">
+    <a class="nav-mark" href="#top">Mingxuan Jiang</a>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about">About</a></li>
+      <li><a href="#research">Research</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#resume">Resume</a></li>
+      <li><a href="#life">Life</a></li>
+      <li><a href="#essays">Essays</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-inner">
+      <div>
+        <p class="eyebrow">Statistics &amp; Economics · University of Toronto</p>
+        <h1>Mingxuan Jiang —<br><em>reading the world through data.</em></h1>
+        <p class="lede">I'm Jas, an undergraduate researcher working on causal inference and econometrics — panel data, difference-in-differences, and event studies applied to real policy questions. I also work across data analysis and BI tooling, and write, travel, and read on the side.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#resume">View Resume</a>
+          <a class="btn btn-ghost" href="#contact">Get in Touch</a>
+        </div>
+      </div>
+      <div class="hero-photo-wrap">
+        <svg class="hero-chart" viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg">
+          <line x1="150" y1="10" x2="150" y2="190" stroke="#8B4A2B" stroke-width="1" stroke-dasharray="4 4"/>
+          <line x1="0" y1="140" x2="300" y2="140" stroke="#33454B" stroke-width="1"/>
+          <g stroke="#8B4A2B" stroke-width="1.4" fill="#8B4A2B">
+            <line x1="40" y1="150" x2="40" y2="130"/><circle cx="40" cy="140" r="3"/>
+            <line x1="80" y1="145" x2="80" y2="125"/><circle cx="80" cy="135" r="3"/>
+            <line x1="120" y1="148" x2="120" y2="128"/><circle cx="120" cy="138" r="3"/>
+            <line x1="150" y1="120" x2="150" y2="90"/><circle cx="150" cy="105" r="3.5"/>
+            <line x1="180" y1="95" x2="180" y2="65"/><circle cx="180" cy="80" r="3"/>
+            <line x1="220" y1="85" x2="220" y2="55"/><circle cx="220" cy="70" r="3"/>
+            <line x1="260" y1="80" x2="260" y2="50"/><circle cx="260" cy="65" r="3"/>
+          </g>
+        </svg>
+        <div class="hero-photo">
+          <img src="headshot.jpg" alt="Portrait of Mingxuan Jiang">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="wrap">
+      <div class="sec-head"><h2>About</h2><span class="tag">01 · Who I am</span></div>
+      <div class="about-grid fade">
+        <div>
+          <p>I'm an Honours Bachelor of Science candidate at the University of Toronto, specializing in Statistics with a major in Economics. My research sits at the intersection of causal inference and applied econometrics — I'm drawn to questions where a policy or institutional change lets you credibly estimate an effect, not just describe a correlation.</p>
+          <p>Alongside my coursework, I work as a research assistant at the Rotman School of Management and take on independent projects applying difference-in-differences and event-study methods to real-world policy data. I've also spent time on the applied side, working with enterprise financial data and BI dashboards during an internship in China.</p>
+          <p>Outside of research, I split my time between traveling, staying active, reading, and writing down whatever I've been thinking about lately — more on that below.</p>
+          <div class="interest-tags">
+            <span class="tag-pill">Causal Inference</span>
+            <span class="tag-pill">Policy Evaluation</span>
+            <span class="tag-pill">Empirical Trade</span>
+            <span class="tag-pill">Revenue Management</span>
+            <span class="tag-pill">Machine Learning for Economics</span>
+          </div>
+        </div>
+        <div class="about-meta">
+          <div><span>Location</span> Toronto, Canada</div>
+          <div><span>Program</span> B.Sc., Statistics Spec. &amp; Economics</div>
+          <div><span>Graduating</span> June 2028 (Expected)</div>
+          <div><span>Email</span> mingxuan.jiang@mail.utoronto.ca</div>
+          <div><span>Languages</span> English, Chinese Mandarin</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESEARCH -->
+  <section id="research" class="alt">
+    <div class="wrap">
+      <div class="sec-head"><h2>Research</h2><span class="tag">02 · Causal inference &amp; econometrics</span></div>
+
+      <div class="entry fade">
+        <div class="entry-date">Mar 2026 – Present</div>
+        <div>
+          <h3 class="entry-title">Research Assistant</h3>
+          <p class="entry-org">Prof. Ningyuan Chen, Rotman School of Management, University of Toronto</p>
+          <ul>
+            <li>Replicated Karpathy's AutoResearch on Apple Silicon; found a shallow-wide config (DEPTH=3, ASPECT_RATIO=96) that beat the deeper baseline under fixed compute.</li>
+            <li>Built a leakage-safe feature-engineering pipeline over the OpenML-CTR23 suite (35 datasets), validated against published baselines — gains over linear regression scale with dataset nonlinear difficulty (Pearson r = 0.52).</li>
+            <li>Ran budget-sweep and multi-seed experiments to establish plateau behavior and a structural ceiling on feature engineering, overturning an agent-generated conclusion by diagnosing a dataset as budget- rather than signal-limited.</li>
+          </ul>
+          <p class="tools"><b>Tools:</b> Python, PyTorch, scikit-learn, OpenML, Git, Claude Code</p>
+        </div>
+      </div>
+
+      <div class="entry fade">
+        <div class="entry-date">Jan 2026 – May 2026</div>
+        <div>
+          <h3 class="entry-title">Racial Disparities in Policing: Evaluating SFPD's DGO 9.07 Reform</h3>
+          <p class="entry-org">ECO225 Research Project · presented at <a class="inline-link" href="https://newsletter.economics.utoronto.ca/proceedings-of-the-6th-annual-tech-econference/" target="_blank" rel="noopener">the 6th Annual Tech-Econference</a>, Department of Economics, University of Toronto (May 2026)</p>
+          <ul>
+            <li>Estimated the causal effect of SFPD's DGO 9.07 reform on racial disparities in traffic-stop search rates using 220,000+ RIPA records (Python, R).</li>
+            <li>Applied DiD, event study, and triple-difference designs alongside the Veil of Darkness method; excluded a 2023 Q4 anomaly traced to the APEC Summit.</li>
+            <li>Benchmarked OLS against decision trees and random forests to compare interpretability vs. predictive accuracy.</li>
+            <li>Built a Mission Local web-scraping pipeline (WordPress REST API) for a complementary policy-coverage corpus; produced regression tables, event-study plots, and geospatial visualizations.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="wrap">
+      <div class="sec-head"><h2>Experience</h2><span class="tag">03 · Applied &amp; industry</span></div>
+
+      <div class="entry fade">
+        <div class="entry-date">Summer 2026</div>
+        <div>
+          <h3 class="entry-title">Data &amp; BI Analyst Intern</h3>
+          <p class="entry-org">Yonyou (UFIDA), China — leading Chinese enterprise software / ERP &amp; data-platform company</p>
+          <ul>
+            <li>Wrote and optimized SQL queries to extract, validate, and reconcile financial and operational data across MySQL/Oracle/SQL Server databases, identifying and resolving missing, duplicate, and inconsistent records.</li>
+            <li>Built operational reports, analytical pages, and data dashboards in FineReport/FineBI (transferable to Power BI/Tableau), connecting source data into deliverable, end-user-facing views.</li>
+            <li>Engineered a reusable financial-indicator tracking workbook with error-handled (IFERROR) formulas for revenue, net profit, ROE, debt-to-asset ratio, operating cash ratio, R&amp;D growth, and labor productivity — automating period-over-period and target-completion calculations.</li>
+            <li>Standardized metric definitions and data sources across income statement, balance sheet, and cash flow, resolving methodology discrepancies to ensure consistent reporting.</li>
+            <li>Configured dashboards, indicators, access permissions, and data-sync tasks for deployment; authored implementation documentation, operating manuals, and issue logs.</li>
+          </ul>
+          <p class="tools"><b>Tools:</b> SQL (MySQL, Oracle, SQL Server), FineReport/FineBI, Excel, BI dashboards</p>
+        </div>
+      </div>
+
+      <div class="skills-grid fade" style="margin-top:36px;">
+        <div class="skill-group">
+          <h3>Programming &amp; Data</h3>
+          <p>Python (pandas, numpy, scikit-learn, geopandas, matplotlib), R (tidyverse, fixest, DIDmultiplegtDYN, data.table), Stata, SQL, web scraping</p>
+        </div>
+        <div class="skill-group">
+          <h3>Econometric Methods</h3>
+          <p>Difference-in-Differences, Event Study, Causal Inference, Regression Analysis, Statistical Modeling</p>
+        </div>
+        <div class="skill-group">
+          <h3>Machine Learning</h3>
+          <p>Decision Trees, Random Forests, GBDTs, tabular foundation models (TabPFN, TabICL), PyTorch, scikit-learn</p>
+        </div>
+        <div class="skill-group">
+          <h3>Languages</h3>
+          <p>English (Fluent), Chinese Mandarin (Native)</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESUME -->
+  <section id="resume" class="alt">
+    <div class="wrap">
+      <div class="sec-head"><h2>Resume</h2><span class="tag">04 · Full version</span></div>
+
+      <div class="resume-panel fade">
+        <div class="resume-download">
+          <p>This is the complete resume, unabridged. A one-page PDF version is also available for download.</p>
+          <a class="btn btn-primary" href="Mingxuan_Jiang_Resume.pdf" download>Download PDF</a>
+        </div>
+
+        <div class="resume-block">
+          <h3>Education</h3>
+          <div class="r-row"><strong>Honours Bachelor of Science, University of Toronto</strong><span class="r-date">Sep 2024 – Jun 2028 (Expected)</span></div>
+          <p class="r-sub">Statistics Specialist &amp; Economics Major · CGPA: 3.93 / 4.0</p>
+          <p style="font-size:0.9rem; color:var(--ink-soft); margin-top:-4px;"><strong>Relevant Coursework:</strong> Linear Algebra, Multivariable Calculus, Probability, Statistics &amp; Data Analysis, Econometrics, Microeconomics, Macroeconomics, Environmental Economics, Computer Programming, Big Data Tools for Economists</p>
+        </div>
+
+        <div class="resume-block">
+          <h3>Research Interests</h3>
+          <p style="font-size:0.92rem; color:var(--ink-soft);">Causal Inference, Policy Evaluation, Empirical Trade, Revenue Management, Machine Learning for Economics</p>
+        </div>
+
+        <div class="resume-block">
+          <h3>Skills</h3>
+          <p style="font-size:0.9rem;"><strong>Programming &amp; Data:</strong> Python (pandas, numpy, scikit-learn, geopandas, matplotlib), R (tidyverse, fixest, DIDmultiplegtDYN, data.table), Stata, SQL, web scraping</p>
+          <p style="font-size:0.9rem;"><strong>Econometric Methods:</strong> Difference-in-Differences, Event Study, Causal Inference, Regression Analysis, Statistical Modeling</p>
+          <p style="font-size:0.9rem;"><strong>Machine Learning:</strong> Decision Trees, Random Forests, GBDTs, tabular foundation models (TabPFN, TabICL), PyTorch, scikit-learn</p>
+          <p style="font-size:0.9rem; margin-bottom:0;"><strong>Languages:</strong> English (Fluent), Chinese Mandarin (Native)</p>
+        </div>
+
+        <div class="resume-block">
+          <h3>Work Experience</h3>
+          <div class="r-row"><strong>Data &amp; BI Analyst Intern — Yonyou (UFIDA), China</strong><span class="r-date">Summer 2026</span></div>
+          <p class="r-sub">Leading Chinese enterprise software / ERP &amp; data-platform company</p>
+          <ul>
+            <li>Wrote and optimized SQL queries to extract, validate, and reconcile financial and operational data across MySQL/Oracle/SQL Server databases, identifying and resolving missing, duplicate, and inconsistent records.</li>
+            <li>Built operational reports, analytical pages, and data dashboards in BI tools (FineReport/FineBI; transferable to Power BI/Tableau), connecting source data into deliverable, end-user-facing views.</li>
+            <li>Engineered a reusable financial-indicator tracking workbook with error-handled (IFERROR) cell-reference formulas for revenue, net profit, ROE, debt-to-asset ratio, operating cash ratio, R&amp;D growth, and labor productivity, automating period-over-period and target-completion calculations.</li>
+            <li>Standardized metric definitions and data sources across income statement, balance sheet, and cash flow, resolving methodology discrepancies (e.g., operating profit vs. total profit) to ensure consistent reporting.</li>
+            <li>Configured dashboards, indicators, access permissions, and data-sync tasks for system deployment, and authored implementation documentation, operating manuals, and issue logs.</li>
+          </ul>
+          <p class="tools-line"><b>Tools:</b> SQL (MySQL, Oracle, SQL Server), FineReport/FineBI, Excel, BI dashboards.</p>
+        </div>
+
+        <div class="resume-block">
+          <h3>Research Experience</h3>
+          <div class="r-row"><strong>Racial Disparities in Policing: Evaluating SFPD's DGO 9.07 Reform</strong><span class="r-date">Jan 2026 – May 2026</span></div>
+          <p class="r-sub">ECO225 Research Project; presented at <a class="inline-link" href="https://newsletter.economics.utoronto.ca/proceedings-of-the-6th-annual-tech-econference/" target="_blank" rel="noopener">the 6th Annual Tech-Econference</a>, Department of Economics, University of Toronto (May 2026)</p>
+          <ul>
+            <li>Estimated the causal effect of SFPD's DGO 9.07 reform on racial disparities in traffic-stop search rates using 220,000+ RIPA records (Python, R).</li>
+            <li>Applied DiD, event study, and triple-difference designs alongside the Veil of Darkness method; excluded a 2023 Q4 anomaly traced to the APEC Summit.</li>
+            <li>Benchmarked OLS against decision trees and random forests to compare interpretability vs. predictive accuracy.</li>
+            <li>Built a Mission Local web-scraping pipeline (WordPress REST API) for a complementary policy-coverage corpus; produced regression tables, event-study plots, and geospatial visualizations.</li>
+          </ul>
+
+          <div class="r-row" style="margin-top:18px;"><strong>Research Assistant — Prof. Ningyuan Chen, Rotman School of Management, UofT</strong><span class="r-date">Mar 2026 – Present</span></div>
+          <ul>
+            <li>Replicated Karpathy's AutoResearch on Apple Silicon; found a shallow-wide config (DEPTH=3, ASPECT_RATIO=96) beating the deeper baseline under fixed compute.</li>
+            <li>Built a leakage-safe feature-engineering pipeline over the OpenML-CTR23 suite (35 datasets), validated against published baselines, showing that gains over linear regression scale with dataset nonlinear difficulty (Pearson r = 0.52).</li>
+            <li>Ran budget-sweep and multi-seed experiments to establish plateau behavior and a structural ceiling of feature engineering; overturned an agent-generated conclusion by diagnosing a dataset as budget- rather than signal-limited.</li>
+          </ul>
+          <p class="tools-line"><b>Tools:</b> Python, PyTorch, scikit-learn, OpenML, Git, Claude Code.</p>
+        </div>
+
+        <div class="resume-block">
+          <h3>Honours &amp; Awards</h3>
+          <div class="r-row"><span>Dean's List Scholar, University of Toronto</span><span class="r-date">2025 / 2026</span></div>
+          <div class="r-row"><span>International Merit Admission Award, University of Toronto</span><span class="r-date">Sep 2024</span></div>
+        </div>
+
+        <div class="resume-block">
+          <h3>Certifications &amp; Training</h3>
+          <div class="r-row"><strong>Land in Focus: People, Land &amp; Sustainability — EO College</strong><span class="r-date">Jan – Feb 2025</span></div>
+          <ul style="margin-top:8px;">
+            <li>Completed training in remote sensing, land cover change detection, and GIS-based carbon accounting using satellite datasets.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LIFE -->
+  <section id="life">
+    <div class="wrap">
+      <div class="sec-head"><h2>Life</h2><span class="tag">05 · 生活</span></div>
+      <div class="life-grid fade">
+        <div class="life-card">
+          <div class="icon">✈️</div>
+          <h3>旅游 · Travel</h3>
+          <p>Notes and photos from places I've been — this section is being filled in.</p>
+          <div class="status">Content coming soon</div>
+        </div>
+        <div class="life-card">
+          <div class="icon">🏃</div>
+          <h3>运动 · Sport</h3>
+          <p>What I do to stay active — this section is being filled in.</p>
+          <div class="status">Content coming soon</div>
+        </div>
+        <div class="life-card">
+          <div class="icon">📚</div>
+          <h3>书单 · Reading</h3>
+          <p>Books I've read and recommend — this section is being filled in.</p>
+          <div class="status">Content coming soon</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ESSAYS -->
+  <section id="essays" class="alt">
+    <div class="wrap">
+      <div class="sec-head"><h2>Essays</h2><span class="tag">06 · 随笔</span></div>
+      <div class="essay-empty fade">
+        <p class="cn">随笔板块正在筹备中。</p>
+        <p>Reflections and writing will appear here soon.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer id="contact">
+  <div class="wrap footer-inner">
+    <div>
+      <h2>Let's talk.</h2>
+      <a class="mail" href="mailto:mingxuan.jiang@mail.utoronto.ca">mingxuan.jiang@mail.utoronto.ca</a>
+    </div>
+    <div class="footer-meta">Toronto, Canada<br>© 2026 Mingxuan Jiang</div>
+  </div>
+</footer>
+
+<script>
+  // mobile nav toggle
+  const navToggle = document.getElementById('navToggle');
+  const navLinks = document.getElementById('navLinks');
+  navToggle.addEventListener('click', () => navLinks.classList.toggle('open'));
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+  // scroll fade-in
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.fade').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
